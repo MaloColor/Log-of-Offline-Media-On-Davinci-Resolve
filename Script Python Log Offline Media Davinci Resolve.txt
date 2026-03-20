@@ -1,0 +1,31 @@
+project_manager = resolve.GetProjectManager()
+project = project_manager.GetCurrentProject()
+timeline = project.GetCurrentTimeline()
+
+# Define the target color
+target_color = "Pink"
+
+if not timeline:
+    print("Error: Please open a timeline first.")
+else:
+    print(f"--- Searching for {target_color} clips in: {timeline.GetName()} ---")
+    track_count = timeline.GetTrackCount("video")
+    found_clips = []
+
+    for i in range(1, int(track_count) + 1):
+        items = timeline.GetItemListInTrack("video", i)
+        if items:
+            for item in items:
+                # We check for the exact string "Pink"
+                if item.GetClipColor() == target_color:
+                    clip_name = item.GetName()
+                    found_clips.append(f"Track {i} | {clip_name}")
+
+    # Output results
+    if found_clips:
+        print(f"\nFound {len(found_clips)} {target_color} clips:")
+        for log_entry in found_clips:
+            print(log_entry)
+    else:
+        print(f"No clips with the color '{target_color}' were found.")
+
